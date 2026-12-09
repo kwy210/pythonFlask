@@ -1,7 +1,7 @@
 from flask import Flask, render_template
-from D48.d48_analyzer import analyze
+from D48.templates.d48_analyzer import analyze
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 
 @app.route("/")
 def home():
@@ -14,6 +14,11 @@ def about():
 @app.route("/result")
 def result():
     data = analyze()
-    return render_template("result.html", title = "판독 경과" , data=data)
+    return render_template("result.html", title = "판독 결과" , data=data)
+
+@app.route("/signup")
+def signup():
+    return render_template("signup.html", title="회원가입")
+
 
 app.run(debug=True, port = 5050)
