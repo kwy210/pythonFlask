@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    {% if photo_names %}
+    <form action="/result" method="post">
+        <label for="photo">샘플 사진</label>
+        <select id="photo" name="photo" required>
+            <option value="">사진을 선택해 주세요</option>
+            {% for name in photo_names %}
+            <option value="{{ name }}"{% if name == selected %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">판독하기</button>
+    </form>
+    {% else %}
+    <p>samples 폴더에 JPG 또는 PNG 사진을 넣어 주세요.</p>
+    {% endif %}
+    {% if data %}
+    <p>판독: {{ data.result }}</p>
+    <p>설명: {{ data.detail }}</p>
+    {% if analyzed_photo %}
+    <figure>
+        <img src="{{ url_for('sample_photo', filename=analyzed_photo) }}" alt="판독에 사용한 손 사진"
+             style="max-width: min(100%, 480px); height: auto;">
+        <figcaption>{{ analyzed_photo }}</figcaption>
+    </figure>
+    {% endif %}
+    {% endif %}
+    <p><a href="/upload">사진 올리기</a></p>
+    <p><a href="/records">기록 보기</a></p>
+    <p><a href="/">처음으로</a></p>
+</body>
+</html>

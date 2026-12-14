@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+</head>
+<body>
+<div class="layout">
+    <header>
+        <a class="brand" href="/">{{ title }}</a>
+        <nav aria-label="서비스 메뉴">
+            <a href="/upload">사진 올리기</a>
+            <a href="/signup">회원가입</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div>
+                <h1 id="hero-title">가위바위보 판독</h1>
+                <p>샘플 사진을 골라 AI가 어떤 손동작으로 판독하는지 확인해 보세요.</p>
+                <a class="primary" href="/result">판독해 보기 <span aria-hidden="true">→</span></a>
+            </div>
+
+            <ul class="gestures" aria-label="판독할 수 있는 손동작">
+                <li><span class="gesture-icon" aria-hidden="true">✌️</span>가위</li>
+                <li><span class="gesture-icon" aria-hidden="true">✊</span>바위</li>
+                <li><span class="gesture-icon" aria-hidden="true">✋</span>보</li>
+            </ul>
+        </section>
+
+        <section class="quick-links" aria-label="바로가기">
+            <a class="quick-link" href="/records">
+                <strong>판독 기록</strong>
+                <span class="arrow" aria-hidden="true">→</span>
+                <small>저장된 판독 결과를 확인하세요.</small>
+            </a>
+            <a class="quick-link" href="/about">
+                <strong>페이지 소개</strong>
+                <span class="arrow" aria-hidden="true">→</span>
+                <small>이 페이지에서 할 수 있는 일을 확인하세요.</small>
+            </a>
+        </section>
+    </main>
+</div>
+</body>
+</html>
