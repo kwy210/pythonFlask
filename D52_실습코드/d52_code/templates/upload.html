@@ -14,6 +14,7 @@
     <label for="image">사진 파일</label>
     <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png" required>
     <button type="submit">판독하기</button>
+    <!-- 이 버튼의 formaction은 폼의 기본 주소 /result를 /api/analyze로 바꾼다. -->
     <button type="submit" formaction="/api/analyze">JSON 응답 보기</button>
   </form>
   <p><a href="/">처음으로</a></p>
